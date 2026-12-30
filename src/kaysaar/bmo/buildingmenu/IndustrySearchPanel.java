@@ -6,14 +6,15 @@ import com.fs.starfarer.api.campaign.CustomUIPanelPlugin;
 import com.fs.starfarer.api.input.InputEventAPI;
 import com.fs.starfarer.api.ui.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class IndustrySearchPanel implements CustomUIPanelPlugin {
     IndustryTable tableInstance;
     TextFieldAPI textField;
     CustomPanelAPI mainPanel;
-    boolean haveAlreadyReseted = true;
     String prevString = "";
+    private IndustrySearch pending;
     public IndustrySearchPanel (float width, float height, IndustryTable instance){
         this.tableInstance = instance;
         mainPanel = Global.getSettings().createCustom(width,height,this);
@@ -47,23 +48,54 @@ public class IndustrySearchPanel implements CustomUIPanelPlugin {
 
     @Override
     public void advance(float amount) {
-        if(textField!=null){
-            if(!AshMisc.isStringValid(textField.getText())&&!haveAlreadyReseted){
-                haveAlreadyReseted = true;
+        if (textField == null) return;
+        String text = textField.getText();
+        String query = AshMisc.isStringValid(text) ? text : "";
+        if (!prevString.equals(query)) {
+            cancelSearch();
+            prevString = query;
+            if (query.isEmpty()) {
                 tableInstance.recreateOldListBasedOnPrevSort();
+                return;
             }
-            if(AshMisc.isStringValid(textField.getText())){
-                if(!prevString.equals(textField.getText())){
-                    haveAlreadyReseted = false;
-                    prevString = textField.getText();
-                    tableInstance.dropDownButtons.clear();
-                    tableInstance.dropDownButtons.addAll(BuildingMenuMisc.searchIndustryByName(tableInstance.copyOfButtons,textField.getText(),2));
-                    tableInstance.recreateTable();
-                }
-
-
+            if (tableInstance.copyOfButtons.size() >= 32 && Global.getSettings().getModManager().isModEnabled("xcore")) {
+                pending = IndustrySearch.submit(snapshotNames(), query);
             }
+        } else if (pending == null) {
+            return;
         }
+
+        if (pending != null && !pending.ready()) return;
+        List<Integer> matches = pending == null ? null : pending.matches;
+        cancelSearch();
+        tableInstance.dropDownButtons.clear();
+        if (matches == null) {
+            tableInstance.dropDownButtons.addAll(BuildingMenuMisc.searchIndustryByName(tableInstance.copyOfButtons, query, 2));
+        } else {
+            for (int index : matches) tableInstance.dropDownButtons.add(tableInstance.copyOfButtons.get(index));
+        }
+        tableInstance.recreateTable();
+    }
+
+    // copyOfButtons keeps its original order for the lifetime of this dialog.
+    private List<List<String>> snapshotNames() {
+        List<List<String>> rows = new ArrayList<>();
+        for (DropDownButton button : tableInstance.copyOfButtons) {
+            List<String> names = new ArrayList<>();
+            if (button instanceof IndustryDropDownButton industry) {
+                if (industry.mainSpec != null) names.add(industry.mainSpec.getName());
+                if (button.droppableMode && industry.subSpecs != null) {
+                    for (var spec : industry.subSpecs) names.add(spec.getName());
+                }
+            }
+            rows.add(List.copyOf(names));
+        }
+        return List.copyOf(rows);
+    }
+
+    private void cancelSearch() {
+        if (pending != null) pending.cancel();
+        pending = null;
     }
 
     @Override
