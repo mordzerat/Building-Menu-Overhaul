@@ -4,7 +4,7 @@
 
 Search, filter and compare colony industries, then queue construction or upgrades.
 
-[Download 2.2.3](https://github.com/mordzerat/Building-Menu-Overhaul/releases/tag/v2.2.3) · Starsector 0.98.5a-RC10
+[Download 2.2.3](https://github.com/mordzerat/Building-Menu-Overhaul/releases/tag/v2.2.3) · [SHA-256](https://github.com/mordzerat/Building-Menu-Overhaul/releases/download/v2.2.3/SHA256SUMS.txt) · Starsector 0.98.5a-RC10
 
 ## Installation
 
@@ -14,12 +14,24 @@ Search, filter and compare colony industries, then queue construction or upgrade
 
 Enable [xCORE 1.1.0](https://github.com/mordzerat/xCORE/releases/tag/v1.1.0) to use additional CPU cores. Calculations run locally when xCORE is unavailable.
 
-## Industry search
+## Features
+
+### Industry search
 
 Type part of a name in the building menu. Search includes options inside dropdowns and tolerates up to two edits. Clear the field to restore the whole list in its previous sort order.
 
 For menus with 32 or more rows, xCORE can match names on a background worker. The game thread keeps control of selection and construction.
 
+## Verification
+
+Run `python tools/verify.py` with Python 3.9 or later to check the manifest, version links and runtime JAR. To check a release, download the ZIP and `SHA256SUMS.txt` into the same folder and pass the ZIP path as the final argument.
+
 ## Development
 
-The release was compiled with Mikohime’s JDK 28 beta, build 29, targeting Java 17. Add Starsector, the mod dependencies and `xCORE.jar` to the compile classpath. Keep xCORE classes out of the mod JAR. Compile the standalone programs in `tests` separately. Run them with assertions enabled (`-ea`) both with and without xCORE.
+The release was compiled with Mikohime’s JDK 28 beta, build 29, targeting Java 17.
+
+Add Starsector, the mod dependencies and `xCORE.jar` to the compile classpath. Keep xCORE classes out of the mod JAR.
+
+Compile the standalone programs in `tests` separately. Run them with assertions enabled (`-ea`) both with and without xCORE.
+
+Work on `master` in [this fork](https://github.com/mordzerat/Building-Menu-Overhaul). Keep upstream read-only. Never submit pull requests to the original AoTD repositories or companion libraries.
