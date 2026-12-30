@@ -3,8 +3,8 @@
   "name": "Building Menu Overhaul",
   "author": "Kaysaar",
   "utility": false,
-  "version": "2.2.2",
-  "description": "Search, filter and compare colony industries, then queue construction or upgrades.",
+  "version": "2.2.3",
+  "description": "Unofficial fork maintained by mordzerat. Search, filter and compare colony industries, then queue construction or upgrades.",
   "gameVersion": "0.98.5a-RC10",
   "jars": [
     "jars/bmo.jar"

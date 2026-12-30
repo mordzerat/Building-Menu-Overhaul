@@ -1,14 +1,16 @@
 # Building Menu Overhaul
 
+**Unofficial fork** maintained by [mordzerat](https://github.com/mordzerat/Building-Menu-Overhaul). Original mod by [Kaysaar](https://github.com/Kaysaar/Building-Menu-Overhaul).
+
 Search, filter and compare colony industries, then queue construction or upgrades.
 
-[Download 2.2.2](https://github.com/mordzerat/Building-Menu-Overhaul/releases/tag/v2.2.2) · Starsector 0.98.5a-RC10 · Original mod by [Kaysaar](https://github.com/Kaysaar/Building-Menu-Overhaul)
+[Download 2.2.3](https://github.com/mordzerat/Building-Menu-Overhaul/releases/tag/v2.2.3) · Starsector 0.98.5a-RC10
 
 ## Installation
 
 1. Close Starsector and move any previous copy of Building Menu Overhaul out of `mods`.
-2. Extract [Building.Menu.Overhaul.zip](https://github.com/mordzerat/Building-Menu-Overhaul/releases/download/v2.2.2/Building.Menu.Overhaul.zip) into `mods`. Check that `mod_info.json` and `jars/bmo.jar` are inside the same mod folder.
-3. Install [AshLib 2.3.2](https://github.com/mordzerat/Kaysaar-AshLib/releases/tag/v2.3.2). Enable the mod and its dependencies in the launcher.
+2. Extract [Building.Menu.Overhaul.zip](https://github.com/mordzerat/Building-Menu-Overhaul/releases/download/v2.2.3/Building.Menu.Overhaul.zip) into `mods`. Check that `mod_info.json` and `jars/bmo.jar` are inside the same mod folder.
+3. Install [AshLib 2.3.4](https://github.com/mordzerat/Kaysaar-AshLib/releases/tag/v2.3.4). Enable the mod and its dependencies in the launcher.
 
 Enable [xCORE 1.1.0](https://github.com/mordzerat/xCORE/releases/tag/v1.1.0) to use additional CPU cores. Calculations run locally when xCORE is unavailable.
 
