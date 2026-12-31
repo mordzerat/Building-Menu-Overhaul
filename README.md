@@ -34,4 +34,4 @@ Add Starsector, the mod dependencies and `xCORE.jar` to the compile classpath. K
 
 Compile the standalone programs in `tests` separately. Run them with assertions enabled (`-ea`) both with and without xCORE.
 
-Work on `master` in [this fork](https://github.com/mordzerat/Building-Menu-Overhaul). Keep upstream read-only. Never submit pull requests to the original AoTD repositories or companion libraries.
+Work on `main` in [this fork](https://github.com/mordzerat/Building-Menu-Overhaul). Keep upstream read-only. Never submit pull requests to the original AoTD repositories or companion libraries.
