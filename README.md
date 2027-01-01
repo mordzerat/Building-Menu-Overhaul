@@ -12,7 +12,7 @@ Search, filter and compare colony industries, then queue construction or upgrade
 2. Extract [Building.Menu.Overhaul.zip](https://github.com/mordzerat/Building-Menu-Overhaul/releases/download/v2.2.3/Building.Menu.Overhaul.zip) into `mods`. Check that `mod_info.json` and `jars/bmo.jar` are inside the same mod folder.
 3. Install [AshLib 2.3.4](https://github.com/mordzerat/Kaysaar-AshLib/releases/tag/v2.3.4). Enable the mod and its dependencies in the launcher.
 
-Enable [xCORE 1.1.0](https://github.com/mordzerat/xCORE/releases/tag/v1.1.0) to use additional CPU cores. Calculations run locally when xCORE is unavailable.
+To use additional CPU cores, enable [xCORE](https://github.com/mordzerat/xCORE/releases/latest) 2.2.6 or newer (requires Java 28). Calculations run locally when xCORE is unavailable.
 
 ## Features
 

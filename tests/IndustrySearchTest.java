@@ -53,6 +53,7 @@ public class IndustrySearchTest {
                     else if (!method.getName().equals("removeTransientScriptsOfClass")) throw new AssertionError(method);
                     return null;
                 }));
+        System.setProperty("xcore.status", "off: standalone Jobs API test");
         new xcore.XCorePlugin().onGameLoad(true);
         frame[0].advance(0);
         return frame[0];
